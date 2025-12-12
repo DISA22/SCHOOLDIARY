@@ -1,0 +1,11 @@
+{
+  "123": {
+    "id": "973eab18-baa9-4871-a858-8fa9752b90ca",
+    "login": "123",
+    "passwordHash": "pmWkWSBCL51Bfkhn79xPuKBKHz//H6B+mY6G9/eieuM=",
+    "fio": "123",
+    "role": "TEACHER",
+    "createdAt": "2025-12-12T09:50:39.4197324",
+    "modifiedAt": "2025-12-12T09:50:39.4197324"
+  }
+}
