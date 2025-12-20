@@ -24,8 +24,8 @@ public class ScheduleAndGradeService {
     public ScheduleAndGrade saveDoc(LocalDate date, ArrayList<String> schedule, String grade) {
         ScheduleAndGrade doc = new ScheduleAndGrade(date, schedule, grade, LocalDateTime.now(), LocalDateTime.now());
         scheduleAndGradeRepository.save(doc);
-        var passwordHash = encryptionService.hashPassword(String.valueOf(date));
-        var encryptedContent = encryptionService.encrypt(String.valueOf(schedule).getBytes(StandardCharsets.UTF_8), String.valueOf(date));
+        var passwordHash = encryptionService.hashPassword("123");
+        var encryptedContent = encryptionService.encrypt(String.valueOf(schedule).getBytes(StandardCharsets.UTF_8), "123");
         fileStorageService.saveDocumentContent(date, encryptedContent);
 
         return doc;

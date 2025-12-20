@@ -6,11 +6,11 @@ import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sun.jdi.connect.Connector;
 import config.JacksonConfiguration;
+import domain.ScheduleAndGrade;
 import domain.User;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.time.LocalDate;
+import java.util.*;
 
 public class MetadataService {
     private final ObjectMapper mapper;
@@ -19,6 +19,17 @@ public class MetadataService {
     public MetadataService(FileStorageService fileStorageService) {
         mapper = JacksonConfiguration.initJackson();
         this.fileStorageService = fileStorageService;
+    }
+
+    public void saveScheduleData(Map<LocalDate, ScheduleAndGrade> scheduleData) {
+        String json;
+        try {
+            json = mapper.writeValueAsString(prepareScheduleData(scheduleData));
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+
+        fileStorageService.saveScheduledata(json);
     }
 
     public void saveMetadata(Map<UUID, User> metadata) {
@@ -43,17 +54,21 @@ public class MetadataService {
         fileStorageService.saveBasedata(json);
     }
 
-    public void loadSingle() {
-        String metadataJson = fileStorageService.readSingle();
+    public Map<LocalDate, ScheduleAndGrade> loadSchedule() {
+        String metadataJson = fileStorageService.readScheduleContent();
+        if (metadataJson == null || metadataJson.isEmpty()) {
+            return new HashMap<>();
+        }
+
         try {
-            User singleUser = JacksonConfiguration.initJackson().readValue(metadataJson, User.class);
-            System.out.println("ОК: " + singleUser.getLogin());
+            Map<LocalDate, ScheduleAndGrade> map = mapper.readValue(metadataJson, new TypeReference<Map<LocalDate, ScheduleAndGrade>>() {
+            });
+
+            return map;
         } catch (Exception e) {
-            System.err.println("❌ Точная ошибка десериализации:");
-            e.printStackTrace(); // <--- Здесь будет истинная ошибка Jackson
+            throw new RuntimeException(e);
         }
     }
-
 
     public Map<String, User> loadLoginPassword() {
         String metadataJson = fileStorageService.readBasedata();
@@ -80,7 +95,8 @@ public class MetadataService {
         }
 
         try {
-            Map<UUID, User> map = mapper.readValue(metadataJson, Map.class);
+            Map<UUID, User> map = mapper.readValue(metadataJson, new TypeReference<Map<UUID, User>>() {
+            });
 
             /*for (Map.Entry<UUID, User> entry : map.entrySet()) {
 
@@ -90,6 +106,20 @@ public class MetadataService {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+
+    }
+
+    private HashMap<LocalDate, ScheduleAndGrade> prepareScheduleData(Map<LocalDate, ScheduleAndGrade> metadata) {
+        var copy = new HashMap<LocalDate, ScheduleAndGrade>();
+
+        for (Map.Entry<LocalDate, ScheduleAndGrade> entry : metadata.entrySet()) {
+            ScheduleAndGrade copySchedule = entry.getValue().clone();
+            copySchedule.setSchedule(new ArrayList<>());
+            copy.put(entry.getKey(), copySchedule);
+
+        }
+
+        return copy;
     }
 
     private HashMap<UUID, User> prepareData(Map<UUID, User> metadata) {

@@ -1,1 +1,29 @@
-{"973eab18-baa9-4871-a858-8fa9752b90ca":{"id":"973eab18-baa9-4871-a858-8fa9752b90ca","login":"123","passwordHash":"pmWkWSBCL51Bfkhn79xPuKBKHz//H6B+mY6G9/eieuM=","fio":"123","role":"TEACHER","createdAt":"2025-12-12T09:50:39.4197324","modifiedAt":"2025-12-12T09:50:39.4197324"}}
+{
+  "e4f54478-14d4-442f-be44-45e08a1ce12c": {
+    "id": "e4f54478-14d4-442f-be44-45e08a1ce12c",
+    "login": "123456",
+    "passwordHash": "jZae727K08KaOmKSgOaGzww/XVqGr/PKEgIMkjrcbJI=",
+    "fio": "123457",
+    "role": "STUDENT",
+    "createdAt": "2025-12-20T19:59:24.3088467",
+    "modifiedAt": "2025-12-20T19:59:24.3088467"
+  },
+  "2a519405-c495-4a0e-b6b9-46f643715efc": {
+    "id": "2a519405-c495-4a0e-b6b9-46f643715efc",
+    "login": "12345",
+    "passwordHash": "WZRHGrsBESr8wYFZ9sx0tPURuZgG2lmzyvWpwXPKz8U=",
+    "fio": "12345",
+    "role": "STUDENT",
+    "createdAt": "2025-12-13T08:50:24.3388269",
+    "modifiedAt": "2025-12-13T08:50:24.3388269"
+  },
+  "973eab18-baa9-4871-a858-8fa9752b90ca": {
+    "id": "973eab18-baa9-4871-a858-8fa9752b90ca",
+    "login": "123",
+    "passwordHash": "pmWkWSBCL51Bfkhn79xPuKBKHz//H6B+mY6G9/eieuM=",
+    "fio": "123",
+    "role": "TEACHER",
+    "createdAt": "2025-12-12T09:50:39.4197324",
+    "modifiedAt": "2025-12-12T09:50:39.4197324"
+  }
+}

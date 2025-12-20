@@ -10,7 +10,7 @@ import java.util.ArrayList;
 @AllArgsConstructor
 @NoArgsConstructor
 
-public class ScheduleAndGrade {
+public class ScheduleAndGrade implements Cloneable {
     private LocalDate date;
 
     private ArrayList<String> schedule;
@@ -20,4 +20,14 @@ public class ScheduleAndGrade {
     private LocalDateTime createdAt;
 
     private LocalDateTime modifiedAt;
+
+    @Override
+    public ScheduleAndGrade clone() {
+        try {
+            return (ScheduleAndGrade) super.clone();
+        } catch (CloneNotSupportedException e) {
+            System.out.println("Не смогли склонировать");
+            throw new RuntimeException(e);
+        }
+    }
 }
